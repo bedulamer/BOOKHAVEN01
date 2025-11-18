@@ -1,0 +1,2362 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=100%, initial-scale=1.0">
+  <meta name="description" content="Toko Buku Online Premium - Jelajahi koleksi buku pilihan dengan kualitas terbaik">
+  <meta name="keywords" content="toko buku, buku online, jual buku, best seller">
+  <title>BookHaven - Toko Buku Online Premium</title><!-- LOAD DATA SDK - Untuk Keranjang Belanja Persisten -->
+  <script src="/_sdk/data_sdk.js"></script><!-- LOAD ELEMENT SDK - Wajib untuk semua Canva Code -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+        /* 
+        =====================================================================
+        📚 BOOKHAVEN - TOKO BUKU ONLINE PREMIUM
+        =====================================================================
+        Website ini memiliki fitur:
+        ✅ Keranjang belanja yang benar-benar berfungsi (menggunakan Data SDK)
+        ✅ Sinopsis expandable yang bisa diklik untuk membaca lebih lengkap
+        ✅ Artikel blog lengkap yang bisa dibaca (bukan gimik)
+        ✅ Data tersimpan di Canva Sheet
+        =====================================================================
+        */
+        
+        /* ========== RESET & BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2C3E50;
+            background: #F8F9FA;
+            transition: background 0.3s ease, color 0.3s ease;
+            height: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ========== DARK MODE STYLES ========== */
+        #dark-mode-toggle {
+            display: none;
+        }
+
+        #dark-mode-toggle:checked ~ body {
+            background: #1A1A2E;
+            color: #EAEAEA;
+        }
+
+        #dark-mode-toggle:checked ~ body .header,
+        #dark-mode-toggle:checked ~ body .navbar {
+            background: #16213E;
+            border-bottom-color: #E94560;
+        }
+
+        #dark-mode-toggle:checked ~ body .card,
+        #dark-mode-toggle:checked ~ body .sidebar,
+        #dark-mode-toggle:checked ~ body .contact-form,
+        #dark-mode-toggle:checked ~ body .testimonial-card,
+        #dark-mode-toggle:checked ~ body .cart-sidebar,
+        #dark-mode-toggle:checked ~ body .blog-modal {
+            background: #0F3460;
+            border-color: #E94560;
+        }
+
+        #dark-mode-toggle:checked ~ body .footer {
+            background: #16213E;
+            border-top-color: #E94560;
+            color: #EAEAEA;
+        }
+
+        #dark-mode-toggle:checked ~ body input,
+        #dark-mode-toggle:checked ~ body textarea,
+        #dark-mode-toggle:checked ~ body select {
+            background: #0F3460;
+            color: #EAEAEA;
+            border-color: #E94560;
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ========== HEADER & NAVIGATION ========== */
+        .header {
+            background: #FFFFFF;
+            border-bottom: 2px solid #3498DB;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #3498DB;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #E94560;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3498DB, #E94560);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar input {
+            padding: 0.7rem 1rem;
+            border: 2px solid #3498DB;
+            border-radius: 25px;
+            width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #E94560;
+            width: 300px;
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1);
+        }
+
+        .dark-mode-label {
+            cursor: pointer;
+            padding: 0.6rem 1.2rem;
+            background: #3498DB;
+            color: #FFFFFF;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode-label:hover {
+            background: #E94560;
+            transform: translateY(-2px);
+        }
+
+        #dark-mode-toggle:checked ~ body .dark-mode-label {
+            background: #E94560;
+        }
+
+        .cart-btn {
+            position: relative;
+            padding: 0.6rem 1.2rem;
+            background: #E94560;
+            color: #FFFFFF;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: none;
+        }
+
+        .cart-btn:hover {
+            background: #C7354A;
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #FF5722;
+            color: #FFFFFF;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(135deg, #3498DB 0%, #5DADE2 100%);
+            min-height: 90%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            color: #FFFFFF;
+            padding: 6rem 0;
+        }
+
+        #dark-mode-toggle:checked ~ body .hero {
+            background: linear-gradient(135deg, #0F3460 0%, #16213E 100%);
+        }
+
+        .hero::before {
+            content: '📚';
+            position: absolute;
+            font-size: 20rem;
+            right: -5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.05;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-50%) translateX(-20px); }
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #E94560;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #C7354A;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #FFFFFF;
+            color: #FFFFFF;
+        }
+
+        .btn-outline:hover {
+            background: #FFFFFF;
+            color: #3498DB;
+        }
+
+        /* ========== STATS COUNTER ========== */
+        .stats {
+            background: #FFFFFF;
+            padding: 4rem 0;
+            animation: fadeIn 1s ease-out 0.5s backwards;
+        }
+
+        #dark-mode-toggle:checked ~ body .stats {
+            background: #16213E;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: #E94560;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.7;
+        }
+
+        /* ========== MAIN LAYOUT WITH SIDEBAR ========== */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+            padding: 4rem 0;
+        }
+
+        /* ========== SIDEBAR KATEGORI ========== */
+        .sidebar {
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #3498DB;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #E8F4F8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .category-list li::before {
+            content: '▸';
+            margin-right: 8px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .category-list li:hover {
+            padding-left: 10px;
+            color: #E94560;
+        }
+
+        .category-list li:hover::before {
+            opacity: 1;
+        }
+
+        .category-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* ========== CART SIDEBAR ========== */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: #FFFFFF;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #3498DB;
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+            color: #3498DB;
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #E94560;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #E8F4F8;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2C3E50;
+        }
+
+        .cart-item-author {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: #E94560;
+            font-weight: 700;
+        }
+
+        .cart-item-remove {
+            background: #FF5722;
+            color: #FFFFFF;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item-remove:hover {
+            background: #D84315;
+        }
+
+        .cart-total {
+            padding: 1.5rem;
+            background: #E8F4F8;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .cart-total-row.total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #E94560;
+            padding-top: 1rem;
+            border-top: 2px solid #3498DB;
+        }
+
+        .cart-checkout {
+            width: 100%;
+            padding: 1rem;
+            background: #3498DB;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-checkout:hover {
+            background: #2980B9;
+            transform: translateY(-2px);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #7F8C8D;
+        }
+
+        .cart-empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ========== SECTION TITLES ========== */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #E94560;
+        }
+
+        /* ========== BOOK CARDS GRID ========== */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #AED6F1, #85C1E2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #3498DB;
+            color: #FFFFFF;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            background: #4CAF50;
+        }
+
+        .badge-limited {
+            background: #FF5722;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2C3E50;
+        }
+
+        .card-author {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .card-rating {
+            display: flex;
+            gap: 0.2rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .star {
+            color: #F39C12;
+        }
+
+        /* Sinopsis Expandable */
+        .card-synopsis {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #555;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .synopsis-short {
+            display: block;
+        }
+
+        .synopsis-full {
+            display: none;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #E8F4F8;
+        }
+
+        .synopsis-full.active {
+            display: block;
+        }
+
+        .synopsis-toggle {
+            background: none;
+            border: none;
+            color: #3498DB;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.3rem 0;
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        .synopsis-toggle:hover {
+            color: #E94560;
+        }
+
+        .card-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #E94560;
+            margin-bottom: 1rem;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: #3498DB;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card-btn:hover {
+            background: #2980B9;
+            transform: translateY(-2px);
+        }
+
+        .card-btn:disabled {
+            background: #95A5A6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ========== PROMO BANNER ========== */
+        .promo-banner {
+            background: linear-gradient(135deg, #E94560, #C7354A);
+            padding: 4rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 4rem 0;
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: '🎉';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            right: -3rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .promo-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .promo-banner p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials {
+            padding: 4rem 0;
+            background: #E5E5E5;
+        }
+
+        #dark-mode-toggle:checked ~ body .testimonials {
+            background: #1a1a1a;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-rating {
+            color: #F39C12;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #3498DB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .testimonial-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-info p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ========== BLOG SECTION ========== */
+        .blog {
+            padding: 4rem 0;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: #FFFFFF;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #E5E5E5, #3498DB);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .blog-content {
+            padding: 2rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .blog-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-excerpt {
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Modal untuk Artikel */
+        .blog-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .blog-modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .blog-modal-content {
+            background: #FFFFFF;
+            max-width: 800px;
+            width: 100%;
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .blog-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #E94560;
+            color: #FFFFFF;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .blog-modal-close:hover {
+            background: #C7354A;
+            transform: rotate(90deg);
+        }
+
+        .blog-modal-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2C3E50;
+        }
+
+        .blog-modal-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #E8F4F8;
+            opacity: 0.7;
+        }
+
+        .blog-modal-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #2C3E50;
+        }
+
+        .blog-modal-body h3 {
+            font-size: 1.8rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #3498DB;
+        }
+
+        .blog-modal-body p {
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-modal-body ul, .blog-modal-body ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-modal-body li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* ========== CONTACT FORM ========== */
+        .contact {
+            padding: 4rem 0;
+            background: #E5E5E5;
+        }
+
+        #dark-mode-toggle:checked ~ body .contact {
+            background: #1a1a1a;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form {
+            background: #FFFFFF;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #E5E5E5;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498DB;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item h4 {
+            margin-bottom: 0.5rem;
+            color: #3498DB;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: #0A0A0A;
+            color: #FFFFFF;
+            padding: 4rem 0 2rem;
+            border-top: 3px solid #3498DB;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #3498DB;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: #3498DB;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            opacity: 0.7;
+        }
+
+        /* ========== LOADING STATE ========== */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-spinner {
+            background: #FFFFFF;
+            padding: 2rem 3rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .spinner {
+            border: 4px solid #E8F4F8;
+            border-top: 4px solid #3498DB;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ========== SUCCESS MESSAGE ========== */
+        .success-message {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #4CAF50;
+            color: #FFFFFF;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 2500;
+            opacity: 0;
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+        }
+
+        .success-message.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .cart-sidebar {
+                width: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .promo-banner {
+                padding: 2rem;
+            }
+
+            .promo-banner h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .search-bar input {
+                width: 100%;
+            }
+
+            .search-bar input:focus {
+                width: 100%;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .blog-modal-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .blog-modal-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+
+            .card-image {
+                height: 250px;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><input type="checkbox" id="dark-mode-toggle">
+  <header class="header">
+   <div class="container">
+    <nav class="navbar"><a href="#" class="logo">📚 BookHaven</a>
+     <ul class="nav-menu">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#katalog">Katalog</a></li>
+      <li><a href="#bestseller">Best Seller</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+     </ul>
+     <div class="nav-actions">
+      <div class="search-bar"><input type="text" id="search-input" placeholder="Cari buku...">
+      </div><label for="dark-mode-toggle" class="dark-mode-label">🌙 Mode</label> <button class="cart-btn" id="cart-toggle"> 🛒 Keranjang <span class="cart-badge" id="cart-count">0</span> </button>
+     </div>
+    </nav>
+   </div>
+  </header>
+  <section id="beranda" class="hero">
+   <div class="container">
+    <div class="hero-content">
+     <h1>🌟 Temukan Buku Impian Anda</h1>
+     <p>Jelajahi koleksi premium kami dengan ribuan judul pilihan dari penulis terbaik dunia. Setiap buku dilengkapi dengan sinopsis lengkap dan review untuk membantu Anda memilih bacaan yang tepat.</p><a href="#katalog" class="btn">📖 Jelajahi Katalog</a> <a href="#kontak" class="btn btn-outline" style="margin-left: 1rem;">📞 Hubungi Kami</a>
+    </div>
+   </div>
+  </section>
+  <section class="stats">
+   <div class="container">
+    <div class="stats-grid">
+     <div class="stat-item">
+      <h3>5000+</h3>
+      <p>📚 Koleksi Buku</p>
+     </div>
+     <div class="stat-item">
+      <h3>2500+</h3>
+      <p>😊 Pelanggan Puas</p>
+     </div>
+     <div class="stat-item">
+      <h3>98%</h3>
+      <p>⭐ Rating Positif</p>
+     </div>
+     <div class="stat-item">
+      <h3>24/7</h3>
+      <p>💬 Layanan Customer</p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="katalog" class="container">
+   <div class="main-layout">
+    <aside class="sidebar">
+     <h3>📂 Kategori Buku</h3>
+     <ul class="category-list">
+      <li>Semua Kategori</li>
+      <li>Fiksi</li>
+      <li>Non-Fiksi</li>
+      <li>Biografi</li>
+      <li>Bisnis &amp; Ekonomi</li>
+      <li>Pengembangan Diri</li>
+      <li>Teknologi</li>
+      <li>Sains</li>
+      <li>Sejarah</li>
+      <li>Seni &amp; Budaya</li>
+      <li>Anak &amp; Remaja</li>
+      <li>Komik &amp; Manga</li>
+      <li>Agama &amp; Spiritual</li>
+     </ul>
+    </aside>
+    <main>
+     <h2 class="section-title">📚 Koleksi Terbaru</h2>
+     <div class="books-grid" id="books-grid"><!-- BUKU 1 -->
+      <div class="card" data-category="Pengembangan Diri">
+       <div class="card-image">
+        📘 <span class="badge badge-new">Baru Masuk</span>
+       </div>
+       <div class="card-content">
+        <h3 class="card-title">Atomic Habits</h3>
+        <p class="card-author">James Clear</p>
+        <div class="card-rating"><span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span>
+        </div>
+        <div class="card-synopsis"><span class="synopsis-short"> Buku revolusioner tentang cara membangun kebiasaan baik dan menghilangkan kebiasaan buruk. James Clear mengajarkan sistem praktis untuk perubahan 1% setiap hari... </span>
+         <div class="synopsis-full">
+          <p>Dalam buku ini, James Clear membuktikan bahwa perubahan kecil yang konsisten dapat menghasilkan hasil yang luar biasa. Ia menjelaskan empat hukum perubahan perilaku: buat jelas, buat menarik, buat mudah, dan buat memuaskan.</p>
+          <p>Clear menggunakan riset ilmiah terbaru dari bidang psikologi, neurosains, dan biologi untuk menciptakan panduan praktis yang mudah dipahami. Buku ini cocok untuk siapa saja yang ingin meningkatkan kehidupan mereka melalui kebiasaan-kebiasaan kecil yang powerful.</p>
+         </div><button class="synopsis-toggle">Baca selengkapnya ▼</button>
+        </div>
+        <div class="card-price">
+         Rp 125.000
+        </div><button class="card-btn" data-title="Atomic Habits" data-author="James Clear" data-price="125000"> 🛒 Tambah ke Keranjang </button>
+       </div>
+      </div><!-- BUKU 2 -->
+      <div class="card" data-category="Sejarah">
+       <div class="card-image">
+        📗 <span class="badge">Best Seller</span>
+       </div>
+       <div class="card-content">
+        <h3 class="card-title">Sapiens</h3>
+        <p class="card-author">Yuval Noah Harari</p>
+        <div class="card-rating"><span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span>
+        </div>
+        <div class="card-synopsis"><span class="synopsis-short"> Sejarah manusia dari Zaman Batu hingga era modern. Harari menjelajahi bagaimana Homo sapiens berkembang menjadi spesies dominan di planet ini... </span>
+         <div class="synopsis-full">
+          <p>Harari membawa kita dalam perjalanan melintasi tiga revolusi besar: Revolusi Kognitif, Revolusi Pertanian, dan Revolusi Saintifik. Ia mengungkap bagaimana kemampuan manusia untuk menciptakan fiksi kolektif - seperti agama, bangsa, dan uang - memungkinkan kita untuk bekerja sama dalam skala massal.</p>
+          <p>Buku ini mengajukan pertanyaan-pertanyaan mendalam tentang masa depan umanitas. Apakah kita lebih bahagia daripada nenek moyang kita? Harari juga mengeksplorasi kemungkinan masa depan di mana teknologi dapat mengubah manusia menjadi sesuatu yang berbeda.</p>
+         </div><button class="synopsis-toggle">Baca selengkapnya ▼</button>
+        </div>
+        <div class="card-price">
+         Rp 150.000
+        </div><button class="card-btn" data-title="Sapiens" data-author="Yuval Noah Harari" data-price="150000"> 🛒 Tambah ke Keranjang </button>
+       </div>
+      </div><!-- BUKU 3 -->
+      <div class="card" data-category="Bisnis &amp; Ekonomi">
+       <div class="card-image">
+        📕 <span class="badge badge-limited">Stok Menipis</span>
+       </div>
+       <div class="card-content">
+        <h3 class="card-title">Rich Dad Poor Dad</h3>
+        <p class="card-author">Robert Kiyosaki</p>
+        <div class="card-rating"><span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span>
+        </div>
+        <div class="card-synopsis"><span class="synopsis-short"> Klasik literasi finansial yang mengajarkan perbedaan mindset orang kaya dan orang miskin. Kiyosaki membagikan pelajaran dari dua ayah dengan filosofi berbeda... </span>
+         <div class="synopsis-full">
+          <p>Robert Kiyosaki tumbuh dengan dua figur ayah: ayah kandungnya yang berpendidikan tinggi namun selalu berkutat dengan masalah keuangan, dan ayah temannya yang tidak menyelesaikan pendidikan formal namun menjadi pengusaha sukses.</p>
+          <p>Buku ini mengajarkan pentingnya literasi finansial, investasi, dan membangun aset yang menghasilkan passive income. Kiyosaki menekankan perbedaan antara bekerja untuk uang versus membuat uang bekerja untuk Anda. Konsep-konsep seperti "pay yourself first" dan pentingnya memahami cashflow menjadi fondasi pemikiran finansial modern.</p>
+         </div><button class="synopsis-toggle">Baca selengkapnya ▼</button>
+        </div>
+        <div class="card-price">
+         Rp 110.000
+        </div><button class="card-btn" data-title="Rich Dad Poor Dad" data-author="Robert Kiyosaki" data-price="110000"> 🛒 Tambah ke Keranjang </button>
+       </div>
+      </div><!-- BUKU 4 -->
+      <div class="card" data-category="Bisnis &amp; Ekonomi">
+       <div class="card-image">
+        📙
+       </div>
+       <div class="card-content">
+        <h3 class="card-title">The Psychology of Money</h3>
+        <p class="card-author">Morgan Housel</p>
+        <div class="card-rating"><span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span>
+        </div>
+        <div class="card-synopsis"><span class="synopsis-short"> 19 cerita tentang hubungan emosional manusia dengan uang. Housel menjelaskan bahwa kesuksesan finansial lebih banyak tentang perilaku daripada kecerdasan... </span>
+         <div class="synopsis-full">
+          <p>Morgan Housel, seorang partner di Collaborative Fund, mengungkapkan bahwa genius finansial adalah 20% kecerdasan dan 80% perilaku. Ia berargumen bahwa tidak ada yang gila dalam dunia uang - setiap orang membuat keputusan yang masuk akal berdasarkan pengalaman unik mereka.</p>
+          <p>Buku ini penuh dengan cerita menarik dari sejarah finansial, mulai dari depresi besar hingga bubble dot-com. Housel mengajarkan pentingnya kesabaran, kompounding, dan memahami bahwa tujuan uang sebenarnya adalah memberikan kebebasan untuk menjalani hidup sesuai keinginan Anda.</p>
+         </div><button class="synopsis-toggle">Baca selengkapnya ▼</button>
+        </div>
+        <div class="card-price">
+         Rp 135.000
+        </div><button class="card-btn" data-title="The Psychology of Money" data-author="Morgan Housel" data-price="135000"> 🛒 Tambah ke Keranjang </button>
+       </div>
+      </div><!-- BUKU 5 -->
+      <div class="card" data-category="Non-Fiksi">
+       <div class="card-image">
+        📔 <span class="badge badge-new">Baru Masuk</span>
+       </div>
+       <div class="card-content">
+        <h3 class="card-title">Thinking, Fast and Slow</h3>
+        <p class="card-author">Daniel Kahneman</p>
+        <div class="card-rating"><span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span>
+        </div>
+        <div class="card-synopsis"><span class="synopsis-short"> Nobel Prize winner Daniel Kahneman menjelaskan dua sistem berpikir: cepat (intuitif) dan lambat (logis). Buku ini mengungkap bias kognitif... </span>
+         <div class="synopsis-full">
+          <p>Kahneman membagi pikiran manusia menjadi dua sistem: Sistem 1 yang cepat, intuitif, dan emosional; dan Sistem 2 yang lambat, deliberatif, dan logis. Sebagian besar waktu, Sistem 1 yang mengambil alih, yang bisa menghasilkan keputusan cepat namun juga bias dan kesalahan.</p>
+          <p>Melalui puluhan tahun penelitian, Kahneman mengungkap berbagai bias kognitif seperti anchoring, availability heuristic, dan overconfidence. Buku ini mengubah cara kita memahami pengambilan keputusan, dari ekonomi hingga kehidupan sehari-hari. Ini adalah bacaan wajib bagi siapa saja yang ingin membuat keputusan lebih baik.</p>
+         </div><button class="synopsis-toggle">Baca selengkapnya ▼</button>
+        </div>
+        <div class="card-price">
+         Rp 145.000
+        </div><button class="card-btn" data-title="Thinking, Fast and Slow" data-author="Daniel Kahneman" data-price="145000"> 🛒 Tambah ke Keranjang </button>
+       </div>
+      </div><!-- BUKU 6 -->
+      <div class="card" data-category="Pengembangan Diri">
+       <div class="card-image">
+        📓 <span class="badge">Best Seller</span>
+       </div>
+       <div class="card-content">
+        <h3 class="card-title">Deep Work</h3>
+        <p class="card-author">Cal Newport</p>
+        <div class="card-rating"><span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span>
+        </div>
+        <div class="card-synopsis"><span class="synopsis-short"> Panduan untuk fokus mendalam di era distraksi. Newport menunjukkan bahwa kemampuan berkonsentrasi tanpa gangguan adalah skill paling berharga... </span>
+         <div class="synopsis-full">
+          <p>Cal Newport, profesor ilmu komputer di Georgetown University, berargumen bahwa deep work - kemampuan fokus tanpa distraksi pada tugas yang menantang kognitif - semakin langka namun semakin bernilai dalam ekonomi modern.</p>
+          <p>Buku ini memberikan strategi konkret untuk membangun rutinitas deep work, mulai dari memblokir waktu khusus hingga menciptakan ritual yang mendukung konsentrasi. Newport juga membahas mengapa media sosial dan shallow work mengancam kemampuan kita untuk melakukan pekerjaan bermakna. Ini adalah panduan esensial untuk siapa saja yang ingin mencapai produktivitas maksimal.</p>
+         </div><button class="synopsis-toggle">Baca selengkapnya ▼</button>
+        </div>
+        <div class="card-price">
+         Rp 120.000
+        </div><button class="card-btn" data-title="Deep Work" data-author="Cal Newport" data-price="120000"> 🛒 Tambah ke Keranjang </button>
+       </div>
+      </div>
+     </div>
+    </main>
+   </div>
+  </section>
+  <section class="container">
+   <div class="promo-banner">
+    <h2>🎁 Promo Spesial Akhir Tahun!</h2>
+    <p>Dapatkan diskon hingga 40% untuk semua kategori buku + gratis ongkir</p><a href="#katalog" class="btn">🛍️ Belanja Sekarang</a>
+   </div>
+  </section>
+  <section id="bestseller" class="container" style="padding: 4rem 0;">
+   <h2 class="section-title">🏆 Best Seller Bulan Ini</h2>
+   <div class="books-grid">
+    <div class="card" data-category="Pengembangan Diri">
+     <div class="card-image">
+      📖 <span class="badge">Best Seller</span>
+     </div>
+     <div class="card-content">
+      <h3 class="card-title">The Subtle Art of Not Giving</h3>
+      <p class="card-author">Mark Manson</p>
+      <div class="card-rating"><span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span>
+      </div>
+      <div class="card-synopsis"><span class="synopsis-short"> Pendekatan kontroversial tentang menjalani hidup yang baik. Manson berargumen bahwa kita perlu berhenti mencoba menjadi "positif" sepanjang waktu... </span>
+       <div class="synopsis-full">
+        <p>Mark Manson menantang kultur self-help yang terobsesi dengan pemikiran positif. Ia berargumen bahwa kunci kehidupan yang baik adalah menerima keterbatasan kita dan memilih dengan bijak apa yang penting untuk kita pedulikan.</p>
+        <p>Dengan humor yang tajam dan bahasa yang blak-blakan, Manson mengajarkan bahwa penderitaan adalah bagian alami dari kehidupan. Yang penting adalah memilih penderitaan yang bermakna. Buku ini menjadi fenomena global karena kesegaran perspektifnya yang anti-mainstream namun sangat realistis.</p>
+       </div><button class="synopsis-toggle">Baca selengkapnya ▼</button>
+      </div>
+      <div class="card-price">
+       Rp 130.000
+      </div><button class="card-btn" data-title="The Subtle Art of Not Giving" data-author="Mark Manson" data-price="130000"> 🛒 Tambah ke Keranjang </button>
+     </div>
+    </div>
+    <div class="card" data-category="Biografi">
+     <div class="card-image">
+      📚 <span class="badge">Best Seller</span>
+     </div>
+     <div class="card-content">
+      <h3 class="card-title">Educated</h3>
+      <p class="card-author">Tara Westover</p>
+      <div class="card-rating"><span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span>
+      </div>
+      <div class="card-synopsis"><span class="synopsis-short"> Memoir inspiratif tentang seorang gadis yang tumbuh di keluarga survivalis di Idaho dan tidak pernah sekolah, namun berhasil meraih PhD dari Cambridge... </span>
+       <div class="synopsis-full">
+        <p>Tara Westover tumbuh di keluarga Mormon fundamentalis yang menolak sekolah formal, rumah sakit, dan pemerintah. Ia bekerja di tempat pembuangan barang rongsokan ayahnya dan tidak pernah menginjakkan kaki di sekolah hingga usia 17 tahun.</p>
+        <p>Melalui tekad luar biasa dan rasa ingin tahu yang tak terpadamkan, Tara berhasil masuk Universitas Brigham Young, kemudian Cambridge University, dan akhirnya Harvard. Memoir ini adalah testimoni kuat tentang kekuatan pendidikan untuk mengubah hidup dan tentang perjuangan menemukan identitas ketika itu berarti meninggalkan keluarga.</p>
+       </div><button class="synopsis-toggle">Baca selengkapnya ▼</button>
+      </div>
+      <div class="card-price">
+       Rp 140.000
+      </div><button class="card-btn" data-title="Educated" data-author="Tara Westover" data-price="140000"> 🛒 Tambah ke Keranjang </button>
+     </div>
+    </div>
+    <div class="card" data-category="Bisnis &amp; Ekonomi">
+     <div class="card-image">
+      📕 <span class="badge">Best Seller</span>
+     </div>
+     <div class="card-content">
+      <h3 class="card-title">Start With Why</h3>
+      <p class="card-author">Simon Sinek</p>
+      <div class="card-rating"><span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span> <span class="star">⭐</span>
+      </div>
+      <div class="card-synopsis"><span class="synopsis-short"> Sinek menjelaskan mengapa beberapa organisasi dan pemimpin mampu menginspirasi sementara yang lain tidak. Kuncinya adalah memulai dengan "mengapa"... </span>
+       <div class="synopsis-full">
+        <p>Simon Sinek mengungkap pola sederhana namun powerful: pemimpin dan organisasi yang menginspirasi selalu dimulai dengan "why" (purpose) mereka, bukan "what" (produk) atau "how" (proses). Apple, Martin Luther King Jr., dan Wright bersaudara semua memulai dengan why.</p>
+        <p>Buku ini memperkenalkan Golden Circle - konsep yang mengubah cara kita berpikir tentang kepemimpinan dan inspirasi. Sinek menunjukkan bagaimana pemimpin hebat berkomunikasi dari dalam lingkaran keluar, dimulai dengan tujuan yang jelas. Ini adalah blueprint untuk membangun organisasi yang tidak hanya sukses, tapi juga bermakna.</p>
+       </div><button class="synopsis-toggle">Baca selengkapnya ▼</button>
+      </div>
+      <div class="card-price">
+       Rp 125.000
+      </div><button class="card-btn" data-title="Start With Why" data-author="Simon Sinek" data-price="125000"> 🛒 Tambah ke Keranjang </button>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="testimonials">
+   <div class="container">
+    <h2 class="section-title">💬 Apa Kata Mereka?</h2>
+    <div class="testimonials-grid">
+     <div class="testimonial-card">
+      <div class="testimonial-rating">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p class="testimonial-text">"BookHaven adalah toko buku online terbaik! Koleksinya lengkap dan pelayanannya sangat memuaskan. Pengiriman cepat dan buku selalu dalam kondisi sempurna. Sinopsis yang detail juga membantu saya memilih buku yang tepat."</p>
+      <div class="testimonial-author">
+       <div class="testimonial-avatar">
+        👨
+       </div>
+       <div class="testimonial-info">
+        <h4>Gintar Nugroho S</h4>
+        <p>Mahasiswa</p>
+       </div>
+      </div>
+     </div>
+     <div class="testimonial-card">
+      <div class="testimonial-rating">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p class="testimonial-text">"Saya sangat puas berbelanja di BookHaven. Harga kompetitif dan sering ada promo menarik. Customer service-nya juga responsif dan membantu. Fitur keranjang belanja yang mudah digunakan sangat membantu!"</p>
+      <div class="testimonial-author">
+       <div class="testimonial-avatar">
+        👨
+       </div>
+       <div class="testimonial-info">
+        <h4>Revaldo Widial A</h4>
+        <p>PNS</p>
+       </div>
+      </div>
+     </div>
+     <div class="testimonial-card">
+      <div class="testimonial-rating">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p class="testimonial-text">"Rekomendasi buku dari BookHaven selalu tepat! Website-nya mudah digunakan dan sistem pembayarannya aman. Review singkat di setiap buku sangat membantu untuk memutuskan pembelian. Sudah langganan di sini sejak 2 tahun lalu."</p>
+      <div class="testimonial-author">
+       <div class="testimonial-avatar">
+        👨
+       </div>
+       <div class="testimonial-info">
+        <h4>Haddad Alkabier A</h4>
+        <p>Dosen</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="blog" class="blog">
+   <div class="container">
+    <h2 class="section-title">📰 Artikel &amp; Tips Membaca</h2>
+    <div class="blog-grid">
+     <div class="blog-card" data-article="1">
+      <div class="blog-image">
+       📝
+      </div>
+      <div class="blog-content">
+       <div class="blog-meta"><span>📅 15 Des 2024</span> <span>✍️ Admin BookHaven</span>
+       </div>
+       <h3 class="blog-title">5 Tips Membangun Kebiasaan Membaca</h3>
+       <p class="blog-excerpt">Membaca adalah investasi terbaik untuk diri sendiri. Temukan cara mudah membangun kebiasaan membaca yang konsisten setiap hari...</p><span class="btn btn-outline">Baca Artikel →</span>
+      </div>
+     </div>
+     <div class="blog-card" data-article="2">
+      <div class="blog-image">
+       📚
+      </div>
+      <div class="blog-content">
+       <div class="blog-meta"><span>📅 12 Des 2024</span> <span>✍️ Admin BookHaven</span>
+       </div>
+       <h3 class="blog-title">Rekomendasi Buku untuk Akhir Tahun</h3>
+       <p class="blog-excerpt">Tutup tahun dengan bacaan yang menginspirasi! Berikut daftar buku pilihan kami yang wajib ada di rak Anda...</p><span class="btn btn-outline">Baca Artikel →</span>
+      </div>
+     </div>
+     <div class="blog-card" data-article="3">
+      <div class="blog-image">
+       💡
+      </div>
+      <div class="blog-content">
+       <div class="blog-meta"><span>📅 10 Des 2024</span> <span>✍️ Admin BookHaven</span>
+       </div>
+       <h3 class="blog-title">Cara Memilih Buku yang Tepat</h3>
+       <p class="blog-excerpt">Bingung memilih buku? Panduan lengkap ini akan membantu Anda menemukan bacaan yang sesuai dengan minat dan kebutuhan...</p><span class="btn btn-outline">Baca Artikel →</span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Modal Artikel Blog -->
+  <div class="blog-modal" id="blog-modal">
+   <div class="blog-modal-content"><button class="blog-modal-close" id="modal-close">×</button>
+    <h2 class="blog-modal-title" id="modal-title">Judul Artikel</h2>
+    <div class="blog-modal-meta" id="modal-meta"><span>📅 Tanggal</span> <span>✍️ Penulis</span>
+    </div>
+    <div class="blog-modal-body" id="modal-body"><!-- Konten artikel akan dimuat di sini -->
+    </div>
+   </div>
+  </div>
+  <section id="kontak" class="contact">
+   <div class="container">
+    <h2 class="section-title">📞 Hubungi Kami</h2>
+    <div class="contact-grid">
+     <div class="contact-form">
+      <h3>✉️ Kirim Pesan</h3>
+      <form id="contact-form">
+       <div class="form-group"><label for="name">Nama Lengkap</label> <input type="text" id="name" placeholder="Masukkan nama Anda" required>
+       </div>
+       <div class="form-group"><label for="email">Email</label> <input type="email" id="email" placeholder="nama@email.com" required>
+       </div>
+       <div class="form-group"><label for="subject">Subjek</label> <select id="subject" required> <option>Pertanyaan Produk</option> <option>Pemesanan</option> <option>Keluhan</option> <option>Saran</option> <option>Lainnya</option> </select>
+       </div>
+       <div class="form-group"><label for="message">Pesan</label> <textarea id="message" placeholder="Tulis pesan Anda di sini..." required></textarea>
+       </div><button type="submit" class="btn" style="width: 100%;">📨 Kirim Pesan</button>
+      </form>
+     </div>
+     <div class="contact-info">
+      <h3>📍 Informasi Kontak</h3>
+      <div class="contact-item">
+       <h4>🏢 Alamat</h4>
+       <p>Jl. Ki Hajar Dewantara No. 14A<br>
+        Subang, 12345<br>
+        Indonesia</p>
+      </div>
+      <div class="contact-item">
+       <h4>📧 Email</h4>
+       <p>info@bookhaven.com<br>
+        support@bookhaven.com</p>
+      </div>
+      <div class="contact-item">
+       <h4>📱 Telepon</h4>
+       <p>+62 851-7529-1720<br>
+        +62 831-8268-0010</p>
+      </div>
+      <div class="contact-item">
+       <h4>🕐 Jam Operasional</h4>
+       <p>Senin - Jumat: 09.00 - 18.00<br>
+        Sabtu: 09.00 - 15.00<br>
+        Minggu: Libur</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <footer class="footer">
+   <div class="container">
+    <div class="footer-grid">
+     <div class="footer-section">
+      <h3>📚 BookHaven</h3>
+      <p>Toko buku online premium dengan koleksi terlengkap dan pelayanan terbaik untuk para pecinta buku di Indonesia. Setiap buku dilengkapi sinopsis lengkap dan review untuk memudahkan pilihan Anda.</p>
+     </div>
+     <div class="footer-section">
+      <h3>🔗 Navigasi</h3>
+      <ul class="footer-links">
+       <li><a href="#beranda">Beranda</a></li>
+       <li><a href="#katalog">Katalog</a></li>
+       <li><a href="#bestseller">Best Seller</a></li>
+       <li><a href="#blog">Blog</a></li>
+       <li><a href="#kontak">Kontak</a></li>
+      </ul>
+     </div>
+     <div class="footer-section">
+      <h3>📖 Kategori</h3>
+      <ul class="footer-links">
+       <li><a href="#">Fiksi</a></li>
+       <li><a href="#">Non-Fiksi</a></li>
+       <li><a href="#">Bisnis</a></li>
+       <li><a href="#">Pengembangan Diri</a></li>
+       <li><a href="#">Anak &amp; Remaja</a></li>
+      </ul>
+     </div>
+     <div class="footer-section">
+      <h3>ℹ️ Informasi</h3>
+      <ul class="footer-links">
+       <li><a href="#">Tentang Kami</a></li>
+       <li><a href="#">Cara Belanja</a></li>
+       <li><a href="#">Kebijakan Privasi</a></li>
+       <li><a href="#">Syarat &amp; Ketentuan</a></li>
+       <li><a href="#">FAQ</a></li>
+      </ul>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>© 2024 BookHaven. All rights reserved. Made with ❤️ for book lovers.</p>
+    </div>
+   </div>
+  </footer>
+  <aside class="cart-sidebar" id="cart-sidebar">
+   <div class="cart-header">
+    <h3>🛒 Keranjang Belanja</h3><button class="cart-close" id="cart-close">×</button>
+   </div>
+   <div class="cart-items" id="cart-items">
+   </div>
+   <div class="cart-empty" id="cart-empty">
+    <div class="cart-empty-icon">
+     🛍️
+    </div>
+    <p>Keranjang belanja Anda kosong</p>
+   </div>
+   <div id="cart-summary" style="display: none;">
+    <div class="cart-total">
+     <div class="cart-total-row"><span>Subtotal:</span> <span id="cart-subtotal">Rp 0</span>
+     </div>
+     <div class="cart-total-row"><span>Pajak (10%):</span> <span id="cart-tax">Rp 0</span>
+     </div>
+     <div class="cart-total-row total"><span>Total:</span> <span id="cart-total">Rp 0</span>
+     </div>
+    </div><button class="cart-checkout" id="cart-checkout"> 💳 Checkout Sekarang </button>
+   </div>
+  </aside>
+  <div class="loading-overlay" id="loading-overlay">
+   <div class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Menyimpan ke keranjang...</p>
+   </div>
+  </div>
+  <div class="success-message" id="success-message">
+   ✓ Berhasil ditambahkan ke keranjang!
+  </div>
+  <script>
+        // =====================================================================
+        // ARTIKEL BLOG CONTENT
+        // =====================================================================
+        const articles = {
+            '1': {
+                title: '5 Tips Membangun Kebiasaan Membaca',
+                date: '15 Des 2024',
+                author: 'Admin BookHaven',
+                content: `
+                    <h3>Mengapa Membaca Itu Penting?</h3>
+                    <p>Membaca adalah salah satu kebiasaan paling berharga yang bisa Anda kembangkan. Membaca memperluas wawasan, meningkatkan empati, memperkaya kosakata, dan bahkan terbukti mengurangi stres. Namun, di tengah kesibukan dan gangguan digital, membangun kebiasaan membaca bisa menjadi tantangan.</p>
+
+                    <h3>1. Mulai dengan Target Kecil yang Realistis</h3>
+                    <p>Jangan langsung menargetkan membaca 50 buku dalam setahun jika Anda baru memulai. Mulailah dengan target yang bisa dicapai: 10-15 menit sehari, atau 1 buku per bulan. Kunci dari kebiasaan yang berkelanjutan adalah konsistensi, bukan intensitas.</p>
+                    <p>Setelah Anda nyaman dengan rutinitas 10 menit, secara bertahap tingkatkan durasi. Yang penting adalah menjadikan membaca sebagai bagian alami dari hari Anda, seperti menyikat gigi atau sarapan.</p>
+
+                    <h3>2. Ciptakan Ritual Membaca yang Menyenangkan</h3>
+                    <p>Bangun asosiasi positif dengan aktivitas membaca. Buat ritual yang Anda nantikan: secangkir kopi pagi dengan buku favorit, membaca di taman pada sore hari, atau 30 menit membaca sebelum tidur dengan lampu yang nyaman.</p>
+                    <p>Ciptakan lingkungan membaca yang ideal - sudut baca yang nyaman, pencahayaan yang baik, dan jauh dari gangguan. Semakin menyenangkan ritual Anda, semakin mudah untuk konsisten.</p>
+
+                    <h3>3. Selalu Sediakan Buku di Sekitar Anda</h3>
+                    <p>Manfaatkan waktu-waktu menunggu: antrean bank, ruang tunggu dokter, commute dengan transportasi umum. Selalu bawa buku (fisik atau digital) agar Anda bisa membaca kapan saja ada waktu luang.</p>
+                    <p>Letakkan buku di tempat-tempat strategis: meja kerja, nakas di samping tempat tidur, tas yang Anda bawa sehari-hari. Aksesibilitas adalah kunci - jika buku mudah dijangkau, Anda lebih mungkin untuk membacanya.</p>
+
+                    <h3>4. Bergabung dengan Komunitas Pembaca</h3>
+                    <p>Membaca tidak harus aktivitas soliter. Bergabunglah dengan klub buku, baik online maupun offline. Diskusi dengan pembaca lain akan memperdalam pemahaman Anda dan membuat membaca lebih engaging.</p>
+                    <p>Media sosial juga bisa menjadi alat yang berguna - ikuti akun-akun book reviewers, gunakan hashtag seperti #bookstagram, atau bagikan progress bacaan Anda. Accountability sosial dapat memotivasi Anda untuk terus membaca.</p>
+
+                    <h3>5. Jangan Memaksa Diri Menyelesaikan Buku yang Tidak Anda Nikmati</h3>
+                    <p>Ini mungkin terdengar kontra-intuitif, tapi membaca seharusnya menyenangkan, bukan kewajiban. Jika setelah 50-100 halaman Anda tidak menikmati sebuah buku, tidak apa-apa untuk meninggalkannya dan mencari yang lain.</p>
+                    <p>Hidup terlalu singkat untuk menghabiskan waktu dengan buku yang tidak membuat Anda excited. Ada jutaan buku di luar sana - temukan yang benar-benar resonan dengan Anda. Eksperimen dengan berbagai genre sampai Anda menemukan apa yang paling Anda sukai.</p>
+
+                    <h3>Kesimpulan</h3>
+                    <p>Membangun kebiasaan membaca adalah investasi jangka panjang untuk diri Anda. Mulailah hari ini dengan target kecil, ciptakan ritual yang menyenangkan, dan nikmati perjalanan literasi Anda. Selamat membaca! 📚</p>
+                `
+            },
+            '2': {
+                title: 'Rekomendasi Buku untuk Akhir Tahun',
+                date: '12 Des 2024',
+                author: 'Admin BookHaven',
+                content: `
+                    <h3>Tutup Tahun dengan Bacaan Inspiratif</h3>
+                    <p>Akhir tahun adalah waktu yang sempurna untuk refleksi dan persiapan menghadapi tahun baru. Buku-buku berikut ini dipilih khusus untuk membantu Anda menutup tahun dengan insights berharga dan mempersiapkan diri untuk tahun yang lebih baik.</p>
+
+                    <h3>1. Atomic Habits oleh James Clear</h3>
+                    <p><strong>Mengapa sekarang?</strong> Akhir tahun adalah waktu yang tepat untuk merencanakan resolusi. Daripada membuat target besar yang seringkali gagal, pelajari sistem untuk membangun kebiasaan kecil yang sustainable.</p>
+                    <p>Clear mengajarkan bahwa perubahan transformatif datang dari akumulasi peningkatan 1% setiap hari. Jika Anda ingin tahun depan berbeda, buku ini adalah blueprint yang Anda butuhkan.</p>
+
+                    <h3>2. The Psychology of Money oleh Morgan Housel</h3>
+                    <p><strong>Mengapa sekarang?</strong> Akhir tahun adalah waktu review keuangan. Buku ini bukan tentang strategi investasi teknis, melainkan tentang perilaku dan mindset terhadap uang.</p>
+                    <p>Housel menunjukkan bahwa kesuksesan finansial lebih banyak tentang bagaimana Anda berpikir dan berperilaku terhadap uang daripada seberapa pintar Anda. Sempurna untuk merefleksikan keputusan finansial tahun ini dan merencanakan yang lebih bijak untuk tahun depan.</p>
+
+                    <h3>3. Sapiens oleh Yuval Noah Harari</h3>
+                    <p><strong>Mengapa sekarang?</strong> Kadang kita perlu perspektif yang lebih luas untuk memahami posisi kita. Sapiens memberikan pandangan makro tentang perjalanan manusia dari Zaman Batu hingga era modern.</p>
+                    <p>Buku ini akan membuat Anda berpikir tentang arah hidup Anda dalam konteks yang lebih besar. Cocok untuk refleksi mendalam di penghujung tahun tentang apa yang benar-benar penting.</p>
+
+                    <h3>4. Deep Work oleh Cal Newport</h3>
+                    <p><strong>Mengapa sekarang?</strong> Di era distraksi digital, kemampuan fokus mendalam menjadi semakin langka dan berharga. Jika Anda merasa tahun ini banyak waktu terbuang untuk hal-hal tidak produktif, buku ini adalah wake-up call yang Anda butuhkan.</p>
+                    <p>Newport memberikan strategi konkret untuk membangun kemampuan konsentrasi dan produktivitas. Mulai tahun baru dengan komitmen untuk deep work bisa mengubah karir Anda.</p>
+
+                    <h3>5. Educated oleh Tara Westover</h3>
+                    <p><strong>Mengapa sekarang?</strong> Kisah transformasi Tara dari tidak pernah sekolah hingga meraih PhD dari Cambridge adalah reminder kuat tentang kekuatan pendidikan dan tekad.</p>
+                    <p>Jika Anda merasa stuck atau merasa tidak punya kesempatan, memoir inspiratif ini akan menunjukkan bahwa perubahan radikal selalu mungkin dengan determinasi dan keterbukaan untuk belajar.</p>
+
+                    <h3>6. The Subtle Art of Not Giving a F*ck oleh Mark Manson</h3>
+                    <p><strong>Mengapa sekarang?</strong> Banyak dari kita mengakhiri tahun dengan merasa tidak cukup - tidak cukup sukses, tidak cukup produktif, tidak cukup bahagia. Manson mengajarkan perspektif yang menyegarkan: kita harus memilih dengan bijak apa yang layak kita pedulikan.</p>
+                    <p>Ini adalah buku perfect untuk mental reset sebelum tahun baru. Belajar untuk tidak memberi energy pada hal-hal yang tidak penting bisa membebaskan Anda.</p>
+
+                    <h3>Tips Membaca di Akhir Tahun</h3>
+                    <ul>
+                        <li><strong>Buat Reading List:</strong> Pilih 2-3 buku dari list ini untuk dibaca selama liburan akhir tahun</li>
+                        <li><strong>Reading Journal:</strong> Buat catatan insights penting yang bisa menjadi panduan tahun depan</li>
+                        <li><strong>Book Club Virtual:</strong> Ajak teman atau keluarga untuk membaca buku yang sama dan diskusikan</li>
+                        <li><strong>Set Reading Goals:</strong> Gunakan momentum akhir tahun untuk menetapkan target membaca tahun depan</li>
+                    </ul>
+
+                    <h3>Kesimpulan</h3>
+                    <p>Buku-buku ini dipilih untuk memberikan insights, inspirasi, dan tools yang Anda butuhkan untuk menutup tahun dengan refleksi bermakna dan memulai tahun baru dengan fondasi yang kuat. Selamat membaca dan selamat tahun baru! 🎉📚</p>
+                `
+            },
+            '3': {
+                title: 'Cara Memilih Buku yang Tepat untuk Anda',
+                date: '10 Des 2024',
+                author: 'Admin BookHaven',
+                content: `
+                    <h3>Menghadapi Paradox of Choice</h3>
+                    <p>Dengan jutaan buku yang tersedia, memilih buku yang tepat bisa overwhelming. Kita sering menghabiskan lebih banyak waktu memilih daripada membaca! Panduan ini akan membantu Anda menavigasi lautan pilihan dan menemukan buku yang benar-benar cocok untuk Anda.</p>
+
+                    <h3>1. Kenali Tujuan Membaca Anda</h3>
+                    <p><strong>Untuk Hiburan?</strong> Pilih fiksi dengan plot yang engaging, karakter yang menarik, dan gaya penulisan yang mudah dibaca. Genre thriller, misteri, atau romance biasanya page-turners yang sempurna untuk relaksasi.</p>
+                    <p><strong>Untuk Belajar?</strong> Pilih non-fiksi dengan topik yang Anda minati atau skill yang ingin Anda kembangkan. Cari buku dengan struktur yang jelas, contoh praktis, dan actionable insights.</p>
+                    <p><strong>Untuk Inspirasi?</strong> Biografi, memoir, atau self-help bisa memberikan perspektif baru dan motivasi. Pilih cerita orang yang journey-nya resonan dengan situasi Anda.</p>
+
+                    <h3>2. Manfaatkan Sinopsis dengan Bijak</h3>
+                    <p>Sinopsis adalah preview paling jujur dari sebuah buku. Baca dengan teliti:</p>
+                    <ul>
+                        <li><strong>Perhatikan premise:</strong> Apakah topik atau storyline menarik bagi Anda?</li>
+                        <li><strong>Identifikasi genre:</strong> Pastikan sesuai dengan mood reading Anda saat ini</li>
+                        <li><strong>Cek panjang deskripsi:</strong> Buku dengan sinopsis yang detail biasanya lebih terpercaya daripada yang terlalu vague atau terlalu hype</li>
+                    </ul>
+
+                    <h3>3. Jangan Hanya Mengandalkan Rating</h3>
+                    <p>Rating tinggi tidak selalu berarti buku tersebut cocok untuk Anda. Tips membaca review:</p>
+                    <ul>
+                        <li><strong>Baca review 3-4 bintang:</strong> Mereka biasanya paling balanced dan memberikan kritik konstruktif</li>
+                        <li><strong>Cari review dari pembaca dengan taste serupa:</strong> Jika mereka suka buku-buku yang Anda suka, kemungkinan besar rekomendasi mereka akan cocok</li>
+                        <li><strong>Perhatikan kritik umum:</strong> Jika banyak yang mengeluh tentang pacing yang lambat dan Anda tidak sabar dengan buku lambat, mungkin skip buku tersebut</li>
+                    </ul>
+
+                    <h3>4. Gunakan Metode "First 50 Pages"</h3>
+                    <p>Berikan setiap buku kesempatan untuk 50 halaman pertama. Jika setelah itu Anda masih tidak tertarik, tidak apa-apa untuk berhenti. Ini bukan kegagalan - ini tentang menghargai waktu Anda.</p>
+                    <p>Dalam 50 halaman, Anda biasanya bisa merasakan:</p>
+                    <ul>
+                        <li>Gaya penulisan penulis - apakah nyaman untuk Anda?</li>
+                        <li>Pacing cerita - apakah terlalu lambat atau terlalu cepat?</li>
+                        <li>Connection dengan karakter atau topik</li>
+                    </ul>
+
+                    <h3>5. Eksplorasi Genre Baru dengan "Boundary Books"</h3>
+                    <p>Jika Anda ingin keluar dari zona nyaman, cari "boundary books" - buku yang berada di perbatasan dua genre yang Anda suka dan satu yang baru.</p>
+                    <p>Contoh: Jika Anda suka mystery dan ingin mencoba sci-fi, mulai dengan sci-fi mystery seperti "The Martian" yang memiliki unsur problem-solving yang familiar.</p>
+
+                    <h3>6. Pertimbangkan Konteks dan Timing</h3>
+                    <p>Buku yang tepat di waktu yang salah bisa terasa membosankan:</p>
+                    <ul>
+                        <li><strong>Saat sibuk:</strong> Pilih buku dengan chapter pendek dan plot yang straightforward</li>
+                        <li><strong>Saat stres:</strong> Light reads atau comfort reads yang familiar</li>
+                        <li><strong>Saat liburan:</strong> Buku yang lebih demanding atau eksperimental yang memerlukan fokus penuh</li>
+                    </ul>
+
+                    <h3>7. Buat Reading List yang Fleksibel</h3>
+                    <p>Jangan kaku dengan reading list. Mood reading is okay! Siapkan beberapa buku dengan genre berbeda:</p>
+                    <ul>
+                        <li>1 buku challenging (non-fiksi dense atau literary fiction)</li>
+                        <li>1 buku fun (thriller, romance, fantasy)</li>
+                        <li>1 buku inspirational (memoir, self-help)</li>
+                    </ul>
+                    <p>Rotasi sesuai mood memastikan Anda selalu punya opsi yang appealing.</p>
+
+                    <h3>8. Bergabung dengan Book Communities</h3>
+                    <p>Komunitas pembaca adalah sumber rekomendasi terbaik:</p>
+                    <ul>
+                        <li><strong>Goodreads:</strong> Find friends dengan reading taste serupa</li>
+                        <li><strong>Instagram:</strong> Ikuti bookstagrammers yang suka genre yang Anda minati</li>
+                        <li><strong>Local book clubs:</strong> Diskusi langsung memberikan insights yang lebih dalam</li>
+                    </ul>
+
+                    <h3>Red Flags dalam Memilih Buku</h3>
+                    <p>Beberapa tanda buku mungkin bukan untuk Anda:</p>
+                    <ul>
+                        <li>Anda membeli hanya karena hype, bukan genuine interest</li>
+                        <li>Sinopsis membingungkan atau terlalu pretentious</li>
+                        <li>Semua review fokus pada satu aspek (misalnya "plot twist") tanpa membahas karakter atau writing quality</li>
+                        <li>Anda merasa wajib membacanya karena "klasik" atau "must-read" padahal tidak interested</li>
+                    </ul>
+
+                    <h3>Kesimpulan</h3>
+                    <p>Memilih buku yang tepat adalah skill yang bisa diasah. Semakin Anda mengenali selera dan kebutuhan Anda, semakin efisien Anda dalam menemukan buku yang benar-benar akan Anda nikmati dan selesaikan. Remember: tidak ada yang namanya buku "wajib baca" universal - yang ada adalah buku yang tepat untuk Anda di moment yang tepat. Happy reading! 📖✨</p>
+                `
+            }
+        };
+
+        // =====================================================================
+        // DATA SDK IMPLEMENTATION
+        // =====================================================================
+        let currentCartData = [];
+        let isInitialized = false;
+
+        const dataHandler = {
+            onDataChanged(data) {
+                console.log('📦 Data keranjang berubah:', data);
+                currentCartData = data;
+                updateCartUI(data);
+                updateCartBadge(data.length);
+            }
+        };
+
+        async function initializeApp() {
+            try {
+                if (!window.dataSdk) {
+                    console.error('❌ Data SDK tidak tersedia');
+                    return;
+                }
+
+                const initResult = await window.dataSdk.init(dataHandler);
+                
+                if (initResult.isOk) {
+                    console.log('✅ Data SDK berhasil diinisialisasi');
+                    isInitialized = true;
+                    setupEventListeners();
+                } else {
+                    console.error('❌ Gagal inisialisasi Data SDK:', initResult.error);
+                }
+            } catch (error) {
+                console.error('❌ Error saat inisialisasi:', error);
+            }
+        }
+
+        function setupEventListeners() {
+            // Cart toggle
+            const cartToggle = document.getElementById('cart-toggle');
+            const cartClose = document.getElementById('cart-close');
+            const cartSidebar = document.getElementById('cart-sidebar');
+            
+            if (cartToggle) {
+                cartToggle.addEventListener('click', () => {
+                    cartSidebar.classList.add('active');
+                });
+            }
+            
+            if (cartClose) {
+                cartClose.addEventListener('click', () => {
+                    cartSidebar.classList.remove('active');
+                });
+            }
+
+            // Add to cart buttons
+            const addToCartButtons = document.querySelectorAll('.card-btn');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', handleAddToCart);
+            });
+
+            // Checkout button
+            const checkoutBtn = document.getElementById('cart-checkout');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', handleCheckout);
+            }
+
+            // Contact form
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', handleContactSubmit);
+            }
+
+            // Synopsis toggle buttons
+            const synopsisToggles = document.querySelectorAll('.synopsis-toggle');
+            synopsisToggles.forEach(toggle => {
+                toggle.addEventListener('click', handleSynopsisToggle);
+            });
+
+            // Blog cards
+            const blogCards = document.querySelectorAll('.blog-card');
+            blogCards.forEach(card => {
+                card.addEventListener('click', handleBlogClick);
+            });
+
+            // Modal close
+            const modalClose = document.getElementById('modal-close');
+            if (modalClose) {
+                modalClose.addEventListener('click', closeBlogModal);
+            }
+
+            // Close modal when clicking outside
+            const blogModal = document.getElementById('blog-modal');
+            if (blogModal) {
+                blogModal.addEventListener('click', (e) => {
+                    if (e.target === blogModal) {
+                        closeBlogModal();
+                    }
+                });
+            }
+        }
+
+        // =====================================================================
+        // SYNOPSIS TOGGLE
+        // =====================================================================
+        function handleSynopsisToggle(event) {
+            const button = event.target;
+            const synopsis = button.closest('.card-synopsis');
+            const fullText = synopsis.querySelector('.synopsis-full');
+            
+            fullText.classList.toggle('active');
+            
+            if (fullText.classList.contains('active')) {
+                button.textContent = 'Tutup ▲';
+            } else {
+                button.textContent = 'Baca selengkapnya ▼';
+            }
+        }
+
+        // =====================================================================
+        // BLOG MODAL
+        // =====================================================================
+        function handleBlogClick(event) {
+            const card = event.currentTarget;
+            const articleId = card.getAttribute('data-article');
+            const article = articles[articleId];
+            
+            if (!article) return;
+            
+            const modal = document.getElementById('blog-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalMeta = document.getElementById('modal-meta');
+            const modalBody = document.getElementById('modal-body');
+            
+            modalTitle.textContent = article.title;
+            modalMeta.innerHTML = `
+                <span>📅 ${article.date}</span>
+                <span>✍️ ${article.author}</span>
+            `;
+            modalBody.innerHTML = article.content;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBlogModal() {
+            const modal = document.getElementById('blog-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // =====================================================================
+        // CART FUNCTIONS
+        // =====================================================================
+        async function handleAddToCart(event) {
+            if (!isInitialized) {
+                showMessage('❌ Sistem belum siap. Silakan coba lagi.', 'error');
+                return;
+            }
+
+            const button = event.target;
+            const title = button.getAttribute('data-title');
+            const author = button.getAttribute('data-author');
+            const price = button.getAttribute('data-price');
+
+            const existingItem = currentCartData.find(item => 
+                item.book_title === title
+            );
+
+            if (existingItem) {
+                showMessage('ℹ️ Buku ini sudah ada di keranjang', 'info');
+                return;
+            }
+
+            if (currentCartData.length >= 999) {
+                showMessage('❌ Keranjang sudah penuh (maksimal 999 item)', 'error');
+                return;
+            }
+
+            showLoading(true);
+            button.disabled = true;
+
+            try {
+                const newItem = {
+                    book_title: title,
+                    book_author: author,
+                    book_price: price,
+                    quantity: 1,
+                    added_at: new Date().toISOString()
+                };
+
+                const result = await window.dataSdk.create(newItem);
+
+                if (result.isOk) {
+                    showMessage('✅ Berhasil ditambahkan ke keranjang!', 'success');
+                    document.getElementById('cart-sidebar').classList.add('active');
+                } else {
+                    showMessage('❌ Gagal menambahkan ke keranjang', 'error');
+                    console.error('Error:', result.error);
+                }
+            } catch (error) {
+                showMessage('❌ Terjadi kesalahan', 'error');
+                console.error('Error:', error);
+            } finally {
+                showLoading(false);
+                button.disabled = false;
+            }
+        }
+
+        async function handleRemoveFromCart(item) {
+            if (!isInitialized) {
+                return;
+            }
+
+            showLoading(true);
+
+            try {
+                const result = await window.dataSdk.delete(item);
+
+                if (result.isOk) {
+                    showMessage('✅ Item berhasil dihapus', 'success');
+                } else {
+                    showMessage('❌ Gagal menghapus item', 'error');
+                    console.error('Error:', result.error);
+                }
+            } catch (error) {
+                showMessage('❌ Terjadi kesalahan', 'error');
+                console.error('Error:', error);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function updateCartUI(data) {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartEmpty = document.getElementById('cart-empty');
+            const cartSummary = document.getElementById('cart-summary');
+
+            if (!data || data.length === 0) {
+                cartEmpty.style.display = 'block';
+                cartSummary.style.display = 'none';
+                cartItemsContainer.innerHTML = '';
+                return;
+            }
+
+            cartEmpty.style.display = 'none';
+            cartSummary.style.display = 'block';
+
+            const existingItems = new Map();
+            Array.from(cartItemsContainer.children).forEach(el => {
+                const itemId = el.getAttribute('data-item-id');
+                if (itemId) existingItems.set(itemId, el);
+            });
+
+            data.forEach(item => {
+                const itemId = item.__backendId;
+                
+                if (existingItems.has(itemId)) {
+                    existingItems.delete(itemId);
+                } else {
+                    const itemEl = createCartItemElement(item);
+                    cartItemsContainer.appendChild(itemEl);
+                }
+            });
+
+            existingItems.forEach(el => el.remove());
+            updateCartTotal(data);
+        }
+
+        function createCartItemElement(item) {
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.setAttribute('data-item-id', item.__backendId);
+
+            const price = parseInt(item.book_price);
+            const formattedPrice = formatRupiah(price);
+
+            div.innerHTML = `
+                <div class="cart-item-info">
+                    <div class="cart-item-title">${item.book_title}</div>
+                    <div class="cart-item-author">${item.book_author}</div>
+                    <div class="cart-item-price">${formattedPrice}</div>
+                </div>
+                <button class="cart-item-remove" data-item-id="${item.__backendId}">
+                    🗑️ Hapus
+                </button>
+            `;
+
+            const removeBtn = div.querySelector('.cart-item-remove');
+            removeBtn.addEventListener('click', () => {
+                handleRemoveFromCart(item);
+            });
+
+            return div;
+        }
+
+        function updateCartTotal(data) {
+            let subtotal = 0;
+            
+            data.forEach(item => {
+                subtotal += parseInt(item.book_price) * (item.quantity || 1);
+            });
+
+            const tax = subtotal * 0.1;
+            const total = subtotal + tax;
+
+            document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('cart-tax').textContent = formatRupiah(tax);
+            document.getElementById('cart-total').textContent = formatRupiah(total);
+        }
+
+        function updateCartBadge(count) {
+            const badge = document.getElementById('cart-count');
+            if (badge) {
+                badge.textContent = count;
+                badge.style.display = count > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function handleCheckout() {
+            if (currentCartData.length === 0) {
+                showMessage('❌ Keranjang belanja kosong', 'error');
+                return;
+            }
+
+            const total = calculateTotal(currentCartData);
+            const itemCount = currentCartData.length;
+
+            const checkoutMsg = document.createElement('div');
+            checkoutMsg.style.cssText = `
+                background: #4CAF50;
+                color: white;
+                padding: 1.5rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+                text-align: center;
+            `;
+            checkoutMsg.innerHTML = `
+                <h4 style="margin-bottom: 0.5rem;">✅ Checkout Berhasil!</h4>
+                <p>Total: ${formatRupiah(total)}</p>
+                <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 0.5rem;">
+                    ${itemCount} item • Pesanan Anda sedang diproses
+                </p>
+            `;
+
+            const cartSummary = document.getElementById('cart-summary');
+            cartSummary.appendChild(checkoutMsg);
+
+            setTimeout(() => {
+                checkoutMsg.remove();
+            }, 5000);
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                const successMsg = document.createElement('div');
+                successMsg.style.cssText = `
+                    background: #4CAF50;
+                    color: white;
+                    padding: 1.5rem;
+                    border-radius: 10px;
+                    margin-top: 1rem;
+                    text-align: center;
+                    animation: fadeIn 0.5s ease-out;
+                `;
+                successMsg.innerHTML = '✓ Pesan berhasil dikirim! Kami akan segera menghubungi Anda.';
+                
+                const form = event.target;
+                form.appendChild(successMsg);
+                form.reset();
+                
+                setTimeout(() => {
+                    successMsg.remove();
+                }, 5000);
+            }
+        }
+
+        // =====================================================================
+        // UTILITY FUNCTIONS
+        // =====================================================================
+        function formatRupiah(number) {
+            return 'Rp ' + number.toLocaleString('id-ID');
+        }
+
+        function calculateTotal(data) {
+            let subtotal = 0;
+            data.forEach(item => {
+                subtotal += parseInt(item.book_price) * (item.quantity || 1);
+            });
+            return subtotal + (subtotal * 0.1);
+        }
+
+        function showLoading(show) {
+            const overlay = document.getElementById('loading-overlay');
+            if (overlay) {
+                overlay.classList.toggle('active', show);
+            }
+        }
+
+        function showMessage(text, type = 'success') {
+            const message = document.getElementById('success-message');
+            if (message) {
+                message.textContent = text;
+                message.style.background = type === 'success' ? '#4CAF50' : 
+                                          type === 'error' ? '#F44336' : '#2196F3';
+                message.classList.add('active');
+                
+                setTimeout(() => {
+                    message.classList.remove('active');
+                }, 3000);
+            }
+        }
+
+        // =====================================================================
+        // INITIALIZATION
+        // =====================================================================
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
+
+        // Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: {},
+                onConfigChange: async (config) => {},
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map()
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a0770bf66edb5a5',t:'MTc2MzQ2ODYyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
